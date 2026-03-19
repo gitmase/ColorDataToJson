@@ -1,0 +1,26 @@
+# ---- Core DB / ORM ----
+psycopg2-binary==2.9.9
+SQLAlchemy==2.0.29
+
+# ---- Data Processing ----
+pandas==2.2.2
+numpy==1.26.4
+
+# ---- Config / Environment ----
+python-dotenv==1.0.1
+
+# ---- UI (Mesop) ----
+mesop==0.6.0
+
+# ---- Utilities ----
+tqdm==4.66.4
+loguru==0.7.2
+
+# ---- Optional: JSON / Validation ----
+pydantic==2.7.1
+
+# ---- Optional: HTTP / API (if you expand) ----
+requests==2.32.3
+
+# ---- Dev Tools (optional but recommended) ----
+ipython==8.24.0

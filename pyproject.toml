@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "colordataToJson"
+version = "1.1.0"
+description = "Convert CGATS / color measurement data into structured JSON for database ingestion"
+authors = [
+    { name = "Perry Schwartz" }
+]
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Proprietary" }
+
+keywords = [
+    "color science",
+    "CGATS",
+    "ICC",
+    "spectral data",
+    "printing",
+    "json",
+    "postgres"
+]
+
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Image Processing",
+    "Topic :: Database",
+]
+
+dependencies = [
+    "sqlalchemy>=2.0",
+    "psycopg2-binary>=2.9",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "black>=24.0",
+    "flake8>=6.0"
+]
+
+[project.scripts]
+colordata-to-json = "colordataToJson:main"
+
+[tool.setuptools]
+packages = ["colordataToJson"]
+
+[tool.setuptools.package-data]
+colordataToJson = ["*.json", "*.cfg"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.flake8]
+max-line-length = 100
+exclude = ["venv", ".venv", "build", "dist"]
